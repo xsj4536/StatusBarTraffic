@@ -1,0 +1,58 @@
+#!/bin/sh
+# Status Bar Traffic - Debian postinst
+set -e
+
+UUID="statusbartraffic@xsj"
+
+# 尽力为执行安装的桌面用户启用扩展。失败不影响安装，用户可手动启用。
+enable_for_user() {
+    user="$1"
+    [ -n "$user" ] || return 0
+    [ "$user" = "root" ] && return 0
+
+    uid="$(id -u "$user" 2>/dev/null || true)"
+    [ -n "$uid" ] || return 0
+
+    runtime="/run/user/$uid"
+    [ -S "$runtime/bus" ] || return 0
+
+    home="$(getent passwd "$user" | cut -d: -f6)"
+    [ -n "$home" ] || return 0
+
+    command -v gjs >/dev/null 2>&1 || return 0
+    command -v runuser >/dev/null 2>&1 || return 0
+
+    runuser -u "$user" -- env -u DCONF_PROFILE \
+        HOME="$home" XDG_CONFIG_HOME="$home/.config" \
+        XDG_RUNTIME_DIR="$runtime" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+        gjs -c '
+const { Gio } = imports.gi;
+const uuid = ARGV[0];
+const settings = new Gio.Settings({ schema_id: "org.gnome.shell" });
+const enabled = settings.get_strv("enabled-extensions");
+if (!enabled.includes(uuid)) {
+    enabled.push(uuid);
+    settings.set_strv("enabled-extensions", enabled);
+    settings.sync();
+}
+' "$UUID" >/dev/null 2>&1 || true
+}
+
+if [ "${1:-}" = "configure" ]; then
+    enable_for_user "${SUDO_USER:-}"
+
+    cat <<'EOF'
+
+Status Bar Traffic 已安装到：
+  /usr/share/gnome-shell/extensions/statusbartraffic@xsj
+
+请注销并重新登录（Wayland 会话必须这样做）。
+登录后如果顶栏没有显示，请执行：
+  status-bar-traffic-enable
+然后在“扩展”应用中确认 Status Bar Traffic 已启用。
+
+EOF
+fi
+
+exit 0

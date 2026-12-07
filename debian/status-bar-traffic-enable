@@ -1,0 +1,32 @@
+#!/bin/sh
+# 为当前桌面用户启用 Status Bar Traffic（安装后若未自动启用时使用）
+set -e
+
+UUID="statusbartraffic@xsj"
+
+if [ "$(id -u)" -eq 0 ]; then
+    echo "请不要使用 sudo 运行此命令，应以桌面用户身份运行。" >&2
+    exit 1
+fi
+
+if ! command -v gjs >/dev/null 2>&1; then
+    echo "未找到 gjs，请先安装 gnome-shell / gjs。" >&2
+    exit 1
+fi
+
+gjs -c '
+const { Gio } = imports.gi;
+const uuid = ARGV[0];
+const settings = new Gio.Settings({ schema_id: "org.gnome.shell" });
+const enabled = settings.get_strv("enabled-extensions");
+if (!enabled.includes(uuid)) {
+    enabled.push(uuid);
+    settings.set_strv("enabled-extensions", enabled);
+    settings.sync();
+    print("已启用：" + uuid);
+} else {
+    print("已经启用：" + uuid);
+}
+' "$UUID"
+
+echo "请注销并重新登录，扩展才会加载（Wayland 会话必须这样做）。"

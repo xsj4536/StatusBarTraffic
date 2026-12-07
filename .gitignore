@@ -1,0 +1,5 @@
+tests/last-smoke.png
+dist/
+build/
+*.zip
+*.deb

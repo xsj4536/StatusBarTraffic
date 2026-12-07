@@ -1,0 +1,47 @@
+/* Status Bar Traffic */
+
+.sbt-panel-box {
+    spacing: 8px;
+}
+
+.sbt-panel-box.sbt-compact {
+    spacing: 4px;
+}
+
+.sbt-panel-box.sbt-compact .sbt-label {
+    min-width: 0;
+}
+
+.sbt-label {
+    font-feature-settings: "tnum";
+}
+
+.sbt-net {
+    min-width: 104px;
+}
+
+.sbt-memory,
+.sbt-temp,
+.sbt-cpu,
+.sbt-disk,
+.sbt-battery,
+.sbt-latency {
+    min-width: 44px;
+}
+
+.sbt-item-name {
+    font-feature-settings: "tnum";
+}
+
+.sbt-item-value {
+    font-feature-settings: "tnum";
+}
+
+.sbt-graph-item {
+    padding: 6px 0;
+}
+
+.sbt-graph {
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
