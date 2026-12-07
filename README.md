@@ -1,5 +1,7 @@
 # Status Bar Traffic
 
+[![GitHub release](https://img.shields.io/github/v/release/xsj4536/StatusBarTraffic)](https://github.com/xsj4536/StatusBarTraffic/releases/latest)
+
 一个 GNOME Shell 顶栏扩展，在状态栏实时显示 **下载 / 上传网速**、**内存占用**、**CPU 温度与使用率**，并可按需显示磁盘、电池和网络延迟。
 
 ![顶栏效果](docs/panel.png)
@@ -120,6 +122,8 @@ rm -rf ~/.config/status-bar-traffic
 ```
 
 ## 生成 .deb 安装包
+
+也可以直接从 [GitHub Releases](https://github.com/xsj4536/StatusBarTraffic/releases/latest) 下载预编译的 `.deb`，无需自行构建。
 
 ```bash
 ./build-deb.sh
