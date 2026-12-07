@@ -12,7 +12,7 @@ HEIGHT="${2:-720}"
 MODE="${3:-}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-UUID="statusbartraffic@xsj"
+UUID="statusbartraffic@local"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/statusbartraffic-smoke.XXXXXX")"
 OUT="$ROOT/tests/last-smoke.png"
 LOG="$TMP/shell.log"

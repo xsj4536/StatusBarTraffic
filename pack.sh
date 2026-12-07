@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-UUID="statusbartraffic@xsj"
+UUID="statusbartraffic@local"
 OUT="$ROOT/dist"
 
 mkdir -p "$OUT"

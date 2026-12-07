@@ -2,7 +2,8 @@
 # Status Bar Traffic - Debian postinst
 set -e
 
-UUID="statusbartraffic@xsj"
+UUID="statusbartraffic@local"
+OLD_UUID="statusbartraffic@xsj"
 
 # 尽力为执行安装的桌面用户启用扩展。失败不影响安装，用户可手动启用。
 enable_for_user() {
@@ -28,15 +29,17 @@ enable_for_user() {
         DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
         gjs -c '
 const { Gio } = imports.gi;
-const uuid = ARGV[0];
+const [uuid, oldUuid] = ARGV;
 const settings = new Gio.Settings({ schema_id: "org.gnome.shell" });
-const enabled = settings.get_strv("enabled-extensions");
-if (!enabled.includes(uuid)) {
-    enabled.push(uuid);
-    settings.set_strv("enabled-extensions", enabled);
+const before = settings.get_strv("enabled-extensions");
+const after = before.filter(name => name !== oldUuid);
+if (!after.includes(uuid))
+    after.push(uuid);
+if (JSON.stringify(after) !== JSON.stringify(before)) {
+    settings.set_strv("enabled-extensions", after);
     settings.sync();
 }
-' "$UUID" >/dev/null 2>&1 || true
+' "$UUID" "$OLD_UUID" >/dev/null 2>&1 || true
 }
 
 if [ "${1:-}" = "configure" ]; then
@@ -45,7 +48,7 @@ if [ "${1:-}" = "configure" ]; then
     cat <<'EOF'
 
 Status Bar Traffic 已安装到：
-  /usr/share/gnome-shell/extensions/statusbartraffic@xsj
+  /usr/share/gnome-shell/extensions/statusbartraffic@local
 
 请注销并重新登录（Wayland 会话必须这样做）。
 登录后如果顶栏没有显示，请执行：

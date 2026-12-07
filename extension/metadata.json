@@ -1,8 +1,8 @@
 {
-  "uuid": "statusbartraffic@xsj",
+  "uuid": "statusbartraffic@local",
   "name": "Status Bar Traffic",
   "description": "在 GNOME 顶栏实时显示下载/上传速度、内存占用、CPU 温度与使用率，并可显示磁盘、电池和网络延迟。",
-  "version": 2,
-  "version-name": "1.0.1",
+  "version": 3,
+  "version-name": "1.0.2",
   "shell-version": ["42", "43", "44"]
 }

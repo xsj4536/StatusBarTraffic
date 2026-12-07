@@ -1,13 +1,23 @@
+gnome-shell-extension-status-bar-traffic (1.0.2-1) unstable; urgency=medium
+
+  * Change the extension UUID from statusbartraffic@xsj to
+    statusbartraffic@local so it no longer embeds a personal username.
+  * Migrate existing user-level installations and enabled-extensions
+    entries from the old UUID.
+  * Rebuild the .deb and zip with the new UUID.
+
+ -- xskingvel <228282539+xsj4536@users.noreply.github.com>  Mon, 07 Dec 2026 18:00:00 +0800
+
 gnome-shell-extension-status-bar-traffic (1.0.1-1) unstable; urgency=medium
 
   * Fix "显示项目" and "刷新间隔" submenus not expanding when the menu is
     taller than the screen.
   * Move settings entries to the top of the menu.
 
- -- xsj <xsj@localhost>  Mon, 23 Nov 2026 14:00:00 +0800
+ -- xskingvel <228282539+xsj4536@users.noreply.github.com>  Mon, 23 Nov 2026 14:00:00 +0800
 
 gnome-shell-extension-status-bar-traffic (1.0.0-1) unstable; urgency=medium
 
   * Initial release.
 
- -- xsj <xsj@localhost>  Mon, 23 Nov 2026 12:00:00 +0800
+ -- xskingvel <228282539+xsj4536@users.noreply.github.com>  Mon, 23 Nov 2026 12:00:00 +0800

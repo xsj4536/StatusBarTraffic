@@ -40,8 +40,11 @@ cd StatusBarTraffic
 安装脚本会把文件复制到：
 
 ```
-~/.local/share/gnome-shell/extensions/statusbartraffic@xsj/
+~/.local/share/gnome-shell/extensions/statusbartraffic@local/
 ```
+
+> `~` 会展开为**当前用户的主目录**，不是固定的 `/home/xxx`，换到其他机器也能正常使用。如果设置了 `XDG_DATA_HOME`，则实际路径为 `$XDG_DATA_HOME/gnome-shell/extensions/statusbartraffic@local/`。
+> `statusbartraffic@local` 是扩展的 UUID（唯一标识），不包含用户名或机器名。
 
 然后：
 
@@ -50,7 +53,7 @@ cd StatusBarTraffic
    或者执行：
 
    ```bash
-   gnome-extensions enable statusbartraffic@xsj
+   gnome-extensions enable statusbartraffic@local
    ```
 
 顶栏右侧（时钟右边）就会出现 `↓ 1.2M ↑ 300K  RAM 45%  52°C  CPU 12%` 这样的信息。
@@ -58,9 +61,18 @@ cd StatusBarTraffic
 手动安装等价于：
 
 ```bash
-mkdir -p ~/.local/share/gnome-shell/extensions/statusbartraffic@xsj
-cp -R extension/. ~/.local/share/gnome-shell/extensions/statusbartraffic@xsj/
+mkdir -p ~/.local/share/gnome-shell/extensions/statusbartraffic@local
+cp -R extension/. ~/.local/share/gnome-shell/extensions/statusbartraffic@local/
 ```
+
+### 从旧版本升级（v1.0.1 及更早）
+
+v1.0.2 起扩展 UUID 从 `statusbartraffic@xsj` 改为中性的 `statusbartraffic@local`。
+
+- 运行 `./install.sh` 会自动禁用并删除旧 UUID 的用户级目录，同时清理 `enabled-extensions` 里的旧条目。
+- 通过 deb 升级时，dpkg 会移除旧系统文件，安装脚本也会尽力清理旧 UUID 的启用项。
+- 配置文件 `~/.config/status-bar-traffic/settings.json` 不受影响。
+- 升级后同样需要注销并重新登录。
 
 ## 使用
 
@@ -132,13 +144,13 @@ rm -rf ~/.config/status-bar-traffic
 输出：
 
 ```text
-dist/gnome-shell-extension-status-bar-traffic_1.0.1-1_all.deb
+dist/gnome-shell-extension-status-bar-traffic_1.0.2-1_all.deb
 ```
 
 安装（会把扩展安装到系统目录 `/usr/share/gnome-shell/extensions/`）：
 
 ```bash
-sudo apt install ./dist/gnome-shell-extension-status-bar-traffic_1.0.1-1_all.deb
+sudo apt install ./dist/gnome-shell-extension-status-bar-traffic_1.0.2-1_all.deb
 ```
 
 安装后注销并重新登录。如果顶栏没有出现，执行一次：
@@ -189,10 +201,10 @@ for f in extension/extension.js extension/lib/*.js; do node --check "$f"; done
 ./pack.sh
 ```
 
-生成 `dist/statusbartraffic@xsj.zip`（根目录直接包含 `metadata.json` 和 `extension.js`）。也可以手动执行：
+生成 `dist/statusbartraffic@local.zip`（根目录直接包含 `metadata.json` 和 `extension.js`）。也可以手动执行：
 
 ```bash
-cd extension && zip -qr ../dist/statusbartraffic@xsj.zip .
+cd extension && zip -qr ../dist/statusbartraffic@local.zip .
 ```
 
 ## 项目结构
@@ -232,8 +244,8 @@ StatusBarTraffic/
 **顶栏没有出现任何内容？**
 
 ```bash
-gnome-extensions info statusbartraffic@xsj
-gnome-extensions enable statusbartraffic@xsj
+gnome-extensions info statusbartraffic@local
+gnome-extensions enable statusbartraffic@local
 journalctl --user -f -o cat /usr/bin/gnome-shell
 ```
 

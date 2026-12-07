@@ -2,13 +2,13 @@
 # 构建可分享的 .deb 安装包
 #
 # 用法：./build-deb.sh
-# 输出：dist/gnome-shell-extension-status-bar-traffic_1.0.1-1_all.deb
+# 输出：dist/gnome-shell-extension-status-bar-traffic_1.0.2-1_all.deb
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PKG="gnome-shell-extension-status-bar-traffic"
-UUID="statusbartraffic@xsj"
-VERSION="1.0.1"
+UUID="statusbartraffic@local"
+VERSION="1.0.2"
 REVISION="1"
 DEB_VERSION="${VERSION}-${REVISION}"
 ARCH="all"
@@ -54,7 +54,7 @@ Architecture: $ARCH
 Installed-Size: $SIZE
 Depends: gnome-shell (>= 42), gnome-shell (<< 45)
 Recommends: gnome-shell-extension-prefs | gnome-shell-extension-manager
-Maintainer: xsj <xsj@localhost>
+Maintainer: xskingvel <228282539+xsj4536@users.noreply.github.com>
 Description: GNOME Shell extension showing network speed and system status
  Shows real-time download and upload speed, memory usage, CPU temperature,
  CPU usage, disk usage, battery status and network latency directly in the

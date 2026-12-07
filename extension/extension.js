@@ -13,7 +13,7 @@ const SysInfo = Me.imports.lib.sysinfo;
 const Format = Me.imports.lib.format;
 const SettingsModule = Me.imports.lib.settings;
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const GRAPH_WIDTH = 360;
 const GRAPH_HEIGHT = 72;
 
